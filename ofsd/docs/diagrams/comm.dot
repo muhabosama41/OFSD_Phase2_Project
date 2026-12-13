@@ -1,0 +1,20 @@
+digraph G {
+  rankdir=LR; nodesep=1.0; ranksep=1.1;
+  node [shape=box, fontname="Helvetica", fontsize=12, style="rounded,filled", fillcolor="#eef6ff", color="#1f4e79"];
+  edge [fontname="Helvetica", fontsize=11, color="#444444"];
+  visitor [label="Visitor", shape=ellipse, fillcolor="#ffffff"];
+  v [label="list.html\n(View)", fillcolor="#dcfce7"];
+  c [label=":PublicController", fillcolor="#dbeafe"];
+  sc [label=":SearchCriteria", fillcolor="#fef3c7"];
+  f [label=":FacultyModel", fillcolor="#fef3c7"];
+  b [label=":FacultySearchBuilder", fillcolor="#fef3c7"];
+  db [label="SQLite", shape=cylinder, fillcolor="#f3f4f6"];
+  visitor -> v [label="1: enter criteria, Search"];
+  v -> c [label="2: GET /?name=…"];
+  c -> sc [label="3: from_args(args)"];
+  c -> f [label="4: search(criteria, page)"];
+  f -> b [label="5: from_criteria(c) / build()"];
+  f -> db [label="6: SELECT COUNT / SELECT … LIMIT"];
+  c -> v [label="7: render(result)"];
+  v -> visitor [label="8: show matching faculty"];
+}

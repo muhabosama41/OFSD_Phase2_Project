@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% from "_macros.html" import badges %}
+{% block title %}{{ f.full_name }}{% endblock %}
+{% block content %}
+<a href="javascript:history.back()" class="btn btn-sm btn-outline-secondary mb-3"><i class="bi bi-arrow-left"></i> Back</a>
+<div class="card shadow-sm">
+  <div class="card-body p-4">
+    <div class="d-flex align-items-center mb-4">
+      <div class="avatar avatar-lg me-3">{{ f.full_name.replace('Dr. ','')[:1] }}</div>
+      <div><h1 class="h3 mb-0">{{ f.full_name }}</h1>
+        <div class="text-muted">{{ f.academic_title }}</div></div>
+    </div>
+    <div class="row g-4">
+      <div class="col-12 col-md-6">
+        <h2 class="h6 text-uppercase text-muted">Affiliation</h2>
+        <p class="mb-1"><i class="bi bi-building me-2"></i>{{ f.university_name }}</p>
+        <p><i class="bi bi-diagram-3 me-2"></i>{{ f.department_name }}</p>
+        <h2 class="h6 text-uppercase text-muted mt-4">Contact</h2>
+        <p class="mb-1"><i class="bi bi-envelope me-2"></i><a href="mailto:{{ f.email }}">{{ f.email }}</a></p>
+        {% if f.phone %}<p class="mb-1"><i class="bi bi-telephone me-2"></i>{{ f.phone }}</p>{% endif %}
+        {% if f.office_location %}<p class="mb-1"><i class="bi bi-geo-alt me-2"></i>{{ f.office_location }}</p>{% endif %}
+      </div>
+      <div class="col-12 col-md-6">
+        <h2 class="h6 text-uppercase text-muted">Courses taught</h2>
+        <ul class="list-unstyled">
+          {% for c in f.courses %}<li><strong>{{ c.course_code }}</strong> — {{ c.course_name }}</li>{% else %}<li class="text-muted">—</li>{% endfor %}
+        </ul>
+        <h2 class="h6 text-uppercase text-muted mt-4">Areas of expertise</h2>
+        <div>{{ badges(f.expertise, 'text-bg-primary') }}</div>
+        <h2 class="h6 text-uppercase text-muted mt-4">Professional interests</h2>
+        <div>{{ badges(f.interests) }}</div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

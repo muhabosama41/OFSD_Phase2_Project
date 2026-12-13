@@ -1,0 +1,11 @@
+:root { --ofsd-primary: #1f4e79; --ofsd-accent: #2a7f9e; }
+body { background: #f4f6f9; }
+.ofsd-nav { background: linear-gradient(90deg, var(--ofsd-primary), var(--ofsd-accent)); }
+.btn-primary { --bs-btn-bg: var(--ofsd-primary); --bs-btn-border-color: var(--ofsd-primary);
+  --bs-btn-hover-bg: #173b5c; --bs-btn-hover-border-color: #173b5c; }
+.faculty-card { transition: transform .12s, box-shadow .12s; border: 0; }
+.faculty-card:hover { transform: translateY(-2px); box-shadow: 0 .5rem 1rem rgba(0,0,0,.12) !important; }
+.avatar { width: 44px; height: 44px; border-radius: 50%; background: var(--ofsd-accent); color: #fff;
+  display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 1.1rem; flex: none; }
+.avatar-lg { width: 64px; height: 64px; font-size: 1.6rem; }
+.checklist { max-height: 140px; overflow-y: auto; border: 1px solid #dee2e6; border-radius: .375rem; padding: .5rem; background: #fff; }

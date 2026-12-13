@@ -1,0 +1,13 @@
+sequenceDiagram
+    actor Visitor
+    participant S as :OFSD System
+    Visitor->>S: openDirectory()
+    S-->>Visitor: paginated faculty list
+    Visitor->>S: search(name, university, department, course, expertise, interest)
+    alt matches found
+        S-->>Visitor: matching faculty
+    else none
+        S-->>Visitor: "No matching faculty found"
+    end
+    Visitor->>S: viewProfile(facultyId)
+    S-->>Visitor: faculty profile

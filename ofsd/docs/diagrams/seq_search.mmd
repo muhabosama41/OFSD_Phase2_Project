@@ -1,0 +1,26 @@
+sequenceDiagram
+    actor Visitor
+    participant V as list.html (View)
+    participant C as PublicController
+    participant SC as SearchCriteria
+    participant B as FacultySearchBuilder
+    participant F as FacultyModel
+    participant DB as SQLite
+    Visitor->>V: enter criteria, press Search
+    V->>C: GET /?name=&university_id=&...&page=
+    C->>SC: from_args(request.args)
+    C->>F: search(criteria, page)
+    F->>B: from_criteria(criteria)
+    B-->>F: build() -> parameterised SQL + params
+    F->>DB: SELECT COUNT(*) ...
+    F->>DB: SELECT ... ORDER BY name LIMIT ? OFFSET ?
+    DB-->>F: rows
+    F-->>C: {items, total, page, pages}
+    C-->>V: render list (or "No matching faculty found")
+    V-->>Visitor: results
+    Visitor->>V: click a faculty card
+    V->>C: GET /faculty/<id>
+    C->>F: get(id)
+    F->>DB: SELECT faculty + courses + expertise + interests
+    F-->>C: profile (or None)
+    C-->>V: profile.html (or 404 message)

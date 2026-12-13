@@ -1,0 +1,120 @@
+classDiagram
+    direction LR
+    namespace Controllers {
+        class PublicController {
+            +faculty_list()
+            +profile(faculty_id)
+            +api_departments()
+            +api_courses()
+        }
+        class AuthController {
+            +login()
+            +logout()
+        }
+        class FacultyAdminController {
+            +dashboard()
+            +add()
+            +view(faculty_id)
+            +edit(faculty_id)
+            +delete(faculty_id)
+        }
+        class UniversityAdminController {
+            +index()
+            +edit(university_id)
+            +delete(university_id)
+        }
+        class DepartmentAdminController {
+            +index()
+            +edit(department_id)
+            +delete(department_id)
+        }
+    }
+    namespace Views {
+        class list_html
+        class profile_html
+        class login_html
+        class faculty_form_html
+        class faculty_list_html
+        class universities_html
+        class departments_html
+    }
+    namespace Models {
+        class AdminModel {
+            +authenticate(username, password)
+            +create(username, password, full_name)
+        }
+        class UniversityModel {
+            +all()
+            +get(id)
+            +create(name, city, country)
+            +update(id, ...)
+            +delete(id)
+        }
+        class DepartmentModel {
+            +all()
+            +by_university(id)
+            +create(university_id, name)
+            +update(id, ...)
+            +delete(id)
+        }
+        class FacultyModel {
+            +search(criteria, page)
+            +get(id)
+            +create(form)
+            +update(id, form)
+            +delete(id)
+        }
+        class CourseModel {
+            +by_department(id)
+            +get_or_create(dept, code, name)
+            +ids_in_department(dept, ids)
+        }
+        class ExpertiseModel
+        class InterestModel
+        class SearchCriteria {
+            +name
+            +university_id
+            +department_id
+            +course
+            +expertise
+            +interest
+            +from_args(args)
+        }
+        class FacultySearchBuilder {
+            +with_name()
+            +with_university()
+            +with_department()
+            +with_course()
+            +with_expertise()
+            +with_interest()
+            +build(select, tail)
+        }
+        class ValidationError
+    }
+    PublicController --> FacultyModel
+    PublicController --> UniversityModel
+    PublicController --> DepartmentModel
+    PublicController --> SearchCriteria
+    PublicController ..> list_html : renders
+    PublicController ..> profile_html : renders
+    AuthController --> AdminModel
+    AuthController ..> login_html : renders
+    FacultyAdminController --> FacultyModel
+    FacultyAdminController --> CourseModel
+    FacultyAdminController --> ExpertiseModel
+    FacultyAdminController --> InterestModel
+    FacultyAdminController ..> faculty_form_html : renders
+    FacultyAdminController ..> faculty_list_html : renders
+    UniversityAdminController --> UniversityModel
+    UniversityAdminController ..> universities_html : renders
+    DepartmentAdminController --> DepartmentModel
+    DepartmentAdminController --> UniversityModel
+    DepartmentAdminController ..> departments_html : renders
+    FacultyModel --> FacultySearchBuilder : uses
+    FacultyModel --> SearchCriteria
+    FacultyModel --> CourseModel
+    FacultyModel --> ExpertiseModel
+    FacultyModel --> InterestModel
+    FacultyModel ..> ValidationError : raises
+    UniversityModel ..> ValidationError : raises
+    DepartmentModel ..> ValidationError : raises

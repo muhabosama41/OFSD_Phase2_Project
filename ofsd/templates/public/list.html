@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% from "_macros.html" import pager %}
+{% block title %}Faculty Directory{% endblock %}
+{% block content %}
+<div class="text-center mb-4">
+  <h1 class="h2 fw-bold">Find a faculty member</h1>
+  <p class="text-muted mb-0">Search the faculty of several universities — no login needed.</p>
+</div>
+
+<form method="get" class="card shadow-sm mb-4" id="searchForm">
+  <div class="card-body">
+    <div class="row g-3">
+      <div class="col-12 col-md-6 col-lg-4">
+        <label class="form-label" for="name">Name</label>
+        <input class="form-control" id="name" name="name" value="{{ c.name }}" placeholder="e.g. Laila">
+      </div>
+      <div class="col-12 col-md-6 col-lg-4">
+        <label class="form-label" for="university_id">University</label>
+        <select class="form-select" id="university_id" name="university_id">
+          <option value="">All universities</option>
+          {% for u in universities %}<option value="{{ u.university_id }}" {{ 'selected' if c.university_id == u.university_id }}>{{ u.name }}</option>{% endfor %}
+        </select>
+      </div>
+      <div class="col-12 col-md-6 col-lg-4">
+        <label class="form-label" for="department_id">Department</label>
+        <select class="form-select" id="department_id" name="department_id" data-selected="{{ c.department_id or '' }}">
+          <option value="">All departments</option>
+          {% for d in departments %}<option value="{{ d.department_id }}" {{ 'selected' if c.department_id == d.department_id }}>{{ d.name }}</option>{% endfor %}
+        </select>
+      </div>
+      <div class="col-12 col-md-4">
+        <label class="form-label" for="course">Course taught</label>
+        <input class="form-control" id="course" name="course" value="{{ c.course }}" placeholder="name or code">
+      </div>
+      <div class="col-12 col-md-4">
+        <label class="form-label" for="expertise">Area of expertise</label>
+        <input class="form-control" id="expertise" name="expertise" value="{{ c.expertise }}" placeholder="e.g. Machine Learning">
+      </div>
+      <div class="col-12 col-md-4">
+        <label class="form-label" for="interest">Professional interest</label>
+        <input class="form-control" id="interest" name="interest" value="{{ c.interest }}" placeholder="e.g. IoT">
+      </div>
+    </div>
+    <div class="mt-3 d-flex gap-2">
+      <button class="btn btn-primary" type="submit"><i class="bi bi-search me-1"></i>Search</button>
+      <a class="btn btn-outline-secondary" href="{{ url_for('public.faculty_list') }}">Clear</a>
+    </div>
+  </div>
+</form>
+
+<p class="text-muted small">{{ result.total }} faculty member{{ '' if result.total == 1 else 's' }} found</p>
+
+{% if result.total == 0 %}
+  <div class="alert alert-info">
+    {{ 'No matching faculty found.' if not c.is_empty() else 'No faculty information available.' }}
+  </div>
+{% else %}
+<div class="row g-3">
+  {% for f in result['items'] %}
+  <div class="col-12 col-md-6 col-lg-4">
+    <a class="text-decoration-none" href="{{ url_for('public.profile', faculty_id=f.faculty_id) }}">
+      <div class="card h-100 shadow-sm faculty-card">
+        <div class="card-body">
+          <div class="d-flex align-items-center mb-2">
+            <div class="avatar me-3">{{ f.full_name.replace('Dr. ','')[:1] }}</div>
+            <div><h2 class="h6 mb-0 text-dark">{{ f.full_name }}</h2>
+              <small class="text-muted">{{ f.academic_title }}</small></div>
+          </div>
+          <div class="small text-dark"><i class="bi bi-building me-1"></i>{{ f.university_name }}</div>
+          <div class="small text-muted"><i class="bi bi-diagram-3 me-1"></i>{{ f.department_name }}</div>
+        </div>
+      </div>
+    </a>
+  </div>
+  {% endfor %}
+</div>
+<div class="mt-4">{{ pager(result, 'public.faculty_list') }}</div>
+{% endif %}
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='search.js') }}"></script>{% endblock %}

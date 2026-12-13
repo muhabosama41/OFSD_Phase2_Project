@@ -1,0 +1,21 @@
+sequenceDiagram
+    actor Admin
+    participant V as login.html (View)
+    participant C as AuthController
+    participant M as AdminModel
+    participant DB as SQLite
+    Admin->>V: enter username + password
+    V->>C: POST /admin/login (+CSRF token)
+    C->>C: check both fields filled
+    C->>M: authenticate(username, password)
+    M->>DB: SELECT admin WHERE username
+    DB-->>M: row (password_hash)
+    M->>M: check_password_hash()
+    alt valid
+        M-->>C: admin row
+        C->>C: reset session, mark permanent (15 min)
+        C-->>V: redirect /admin/ (Dashboard)
+    else invalid
+        M-->>C: None
+        C-->>V: render login with error message
+    end

@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Edit' if f else 'Add' }} faculty{% endblock %}
+{% block content %}
+{% set src = form if form else None %}
+{% set cur_uni = (src.get('university_id') if src else (f.university_id if f else '')) | string %}
+{% set cur_dept = (src.get('department_id') if src else (f.department_id if f else '')) | string %}
+{% set sel_courses = (src.getlist('course_ids') if src else (f.courses | map(attribute='course_id') | map('string') | list if f else [])) %}
+{% set sel_exp = (src.getlist('expertise_ids') if src else (f.expertise | map(attribute='expertise_id') | map('string') | list if f else [])) %}
+{% set sel_int = (src.getlist('interest_ids') if src else (f.interests | map(attribute='interest_id') | map('string') | list if f else [])) %}
+{% macro val(key, default='') %}{{ (src.get(key) if src else (f[key] if f else default)) or '' }}{% endmacro %}
+
+<h1 class="h3 mb-3">{{ 'Edit faculty member' if f else 'Add faculty member' }}</h1>
+<form method="post" class="card shadow-sm" id="facultyForm" novalidate>
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <div class="card-body">
+    <h2 class="h6 text-uppercase text-muted">Affiliation</h2>
+    <div class="row g-3 mb-4">
+      <div class="col-12 col-md-6"><label class="form-label" for="university_id">University *</label>
+        <select class="form-select" id="university_id" name="university_id" required>
+          <option value="">Select a university…</option>
+          {% for u in universities %}<option value="{{ u.university_id }}" {{ 'selected' if cur_uni == u.university_id|string }}>{{ u.name }}</option>{% endfor %}
+        </select></div>
+      <div class="col-12 col-md-6"><label class="form-label" for="department_id">Department *</label>
+        <select class="form-select" id="department_id" name="department_id" required data-original="{{ f.department_id if f else '' }}">
+          <option value="">Select a department…</option>
+          {% for d in departments %}<option value="{{ d.department_id }}" data-uni="{{ d.university_id }}" {{ 'selected' if cur_dept == d.department_id|string }}>{{ d.name }}</option>{% endfor %}
+        </select>
+        <div class="form-text">Only the departments of the selected university are shown.</div></div>
+    </div>
+
+    <h2 class="h6 text-uppercase text-muted">Personal and contact details</h2>
+    <div class="row g-3 mb-4">
+      <div class="col-12 col-md-6"><label class="form-label" for="full_name">Full name *</label>
+        <input class="form-control" id="full_name" name="full_name" value="{{ val('full_name') }}" required></div>
+      <div class="col-12 col-md-6"><label class="form-label" for="academic_title">Academic title *</label>
+        <input class="form-control" id="academic_title" name="academic_title" list="titles" value="{{ val('academic_title') }}" required>
+        <datalist id="titles"><option>Professor</option><option>Associate Professor</option><option>Assistant Professor</option><option>Lecturer</option><option>Teaching Assistant</option></datalist></div>
+      <div class="col-12 col-md-4"><label class="form-label" for="email">Email *</label>
+        <input class="form-control" type="email" id="email" name="email" value="{{ val('email') }}" required></div>
+      <div class="col-12 col-md-4"><label class="form-label" for="phone">Phone</label>
+        <input class="form-control" id="phone" name="phone" value="{{ val('phone') }}"></div>
+      <div class="col-12 col-md-4"><label class="form-label" for="office_location">Office location</label>
+        <input class="form-control" id="office_location" name="office_location" value="{{ val('office_location') }}"></div>
+    </div>
+
+    <h2 class="h6 text-uppercase text-muted">Courses taught</h2>
+    <p class="text-muted small mb-2">Courses of the selected department. If you change the department, select the courses again.</p>
+    <div class="row g-2 mb-2" id="courseBox">
+      {% for c in courses %}
+      <div class="col-12 col-md-6 course-item" data-dept="{{ c.department_id }}">
+        <div class="form-check"><input class="form-check-input" type="checkbox" name="course_ids" id="c{{ c.course_id }}" value="{{ c.course_id }}" {{ 'checked' if c.course_id|string in sel_courses }}>
+        <label class="form-check-label" for="c{{ c.course_id }}"><strong>{{ c.course_code }}</strong> — {{ c.course_name }}</label></div></div>
+      {% endfor %}
+      <div class="col-12 text-muted small d-none" id="noCourses">No existing courses for this department yet.</div>
+    </div>
+    <label class="form-label" for="new_courses">New courses <span class="text-muted small">(one per line, as <code>CODE: Name</code>)</span></label>
+    <textarea class="form-control mb-4" id="new_courses" name="new_courses" rows="2">{{ val('new_courses') }}</textarea>
+
+    <div class="row g-4">
+      <div class="col-12 col-lg-6">
+        <h2 class="h6 text-uppercase text-muted">Areas of expertise</h2>
+        <div class="checklist mb-2">{% for e in expertise %}
+          <div class="form-check form-check-inline"><input class="form-check-input" type="checkbox" name="expertise_ids" id="e{{ e.expertise_id }}" value="{{ e.expertise_id }}" {{ 'checked' if e.expertise_id|string in sel_exp }}>
+          <label class="form-check-label" for="e{{ e.expertise_id }}">{{ e.name }}</label></div>{% endfor %}</div>
+        <label class="form-label small" for="new_expertise">Add new (comma separated)</label>
+        <input class="form-control" id="new_expertise" name="new_expertise" value="{{ val('new_expertise') }}">
+      </div>
+      <div class="col-12 col-lg-6">
+        <h2 class="h6 text-uppercase text-muted">Professional interests</h2>
+        <div class="checklist mb-2">{% for i in interests %}
+          <div class="form-check form-check-inline"><input class="form-check-input" type="checkbox" name="interest_ids" id="i{{ i.interest_id }}" value="{{ i.interest_id }}" {{ 'checked' if i.interest_id|string in sel_int }}>
+          <label class="form-check-label" for="i{{ i.interest_id }}">{{ i.name }}</label></div>{% endfor %}</div>
+        <label class="form-label small" for="new_interests">Add new (comma separated)</label>
+        <input class="form-control" id="new_interests" name="new_interests" value="{{ val('new_interests') }}">
+      </div>
+    </div>
+  </div>
+  <div class="card-footer d-flex gap-2 justify-content-end">
+    <a class="btn btn-outline-secondary" href="{{ url_for('faculty_admin.dashboard') }}">Cancel</a>
+    <button class="btn btn-primary">{{ 'Save changes' if f else 'Add faculty member' }}</button>
+  </div>
+</form>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='faculty_form.js') }}"></script>{% endblock %}

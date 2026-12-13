@@ -1,0 +1,13 @@
+sequenceDiagram
+    actor Admin
+    participant S as :OFSD System
+    Admin->>S: openManageFaculty(page)
+    S-->>Admin: paginated faculty list
+    Admin->>S: viewFaculty(id)
+    S-->>Admin: full details
+    Admin->>S: updateFaculty(id, newDetails)
+    S-->>Admin: confirmation or validation errors
+    Admin->>S: deleteFaculty(id)
+    S-->>Admin: ask confirmation
+    Admin->>S: confirm()
+    S-->>Admin: confirmation + refreshed list

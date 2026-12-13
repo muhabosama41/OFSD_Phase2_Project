@@ -1,0 +1,13 @@
+sequenceDiagram
+    actor Admin
+    participant S as :OFSD System
+    Admin->>S: addUniversity(name, city, country)
+    S-->>Admin: confirmation or errors
+    Admin->>S: addDepartment(universityId, name)
+    S-->>Admin: confirmation or errors
+    Admin->>S: deleteUniversity(id) / deleteDepartment(id)
+    alt has departments / has faculty
+        S-->>Admin: refused with reason (BR-05)
+    else empty
+        S-->>Admin: deleted + confirmation
+    end

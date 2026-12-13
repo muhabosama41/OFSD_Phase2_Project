@@ -1,0 +1,17 @@
+digraph G {
+  rankdir=LR; node [shape=record, fontname="Helvetica", fontsize=11, style=filled, fillcolor="#eef6ff", color="#1f4e79"]; edge [fontname="Helvetica", fontsize=10, color="#555555"];
+  u1 [label="{u1 : University|name = \"Delta Technical University\"\lcity = \"Mansoura\"\lcountry = \"Egypt\"\l}"];
+  d1 [label="{d1 : Department|name = \"Computer Science\"\l}"];
+  d2 [label="{d2 : Department|name = \"Electrical Engineering\"\l}"];
+  f1 [label="{f1 : Faculty|full_name = \"Dr. Laila Hassan\"\lacademic_title = \"Professor\"\lemail = \"laila.hassan@delta.example\"\l}", fillcolor="#fff7e6"];
+  f2 [label="{f2 : Faculty|full_name = \"Dr. Omar Farouk\"\lacademic_title = \"Associate Professor\"\l}", fillcolor="#fff7e6"];
+  c1 [label="{c1 : Course|course_code = \"CS101\"\lcourse_name = \"Introduction to Programming\"\l}", fillcolor="#eefbee"];
+  c2 [label="{c2 : Course|course_code = \"CS320\"\lcourse_name = \"Machine Learning\"\l}", fillcolor="#eefbee"];
+  e1 [label="{e1 : ExpertiseArea|name = \"Machine Learning\"\l}", fillcolor="#f5eefb"];
+  i1 [label="{i1 : ProfessionalInterest|name = \"Open Data\"\l}", fillcolor="#fbeef3"];
+  u1 -> d1 [label="has"]; u1 -> d2 [label="has"];
+  d1 -> f1 [label="employs"]; d1 -> f2 [label="employs"];
+  d1 -> c1 [label="offers"]; d1 -> c2 [label="offers"];
+  f1 -> c1 [label="teaches"]; f1 -> c2 [label="teaches"]; f2 -> c1 [label="teaches"];
+  f1 -> e1 [label="has expertise"]; f1 -> i1 [label="interested in"]; f2 -> i1 [label="interested in"];
+}

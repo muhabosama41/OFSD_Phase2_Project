@@ -1,0 +1,16 @@
+{% macro pager(result, endpoint) %}
+{% if result.pages > 1 %}
+<nav aria-label="Pagination"><ul class="pagination justify-content-center flex-wrap">
+  {% set args = request.args.to_dict() %}
+  {% for p in range(1, result.pages + 1) %}
+    {% set _ = args.update({'page': p}) %}
+    <li class="page-item {{ 'active' if p == result.page }}">
+      <a class="page-link" href="{{ url_for(endpoint, **args) }}">{{ p }}</a></li>
+  {% endfor %}
+</ul></nav>
+{% endif %}
+{% endmacro %}
+
+{% macro badges(items, cls='text-bg-light border') %}
+{% for i in items %}<span class="badge {{ cls }} me-1 mb-1">{{ i.name }}</span>{% else %}<span class="text-muted">—</span>{% endfor %}
+{% endmacro %}

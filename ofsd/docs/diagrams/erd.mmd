@@ -1,0 +1,62 @@
+erDiagram
+    UNIVERSITY ||--o{ DEPARTMENT : has
+    DEPARTMENT ||--o{ FACULTY : employs
+    DEPARTMENT ||--o{ COURSE : offers
+    FACULTY ||--o{ FACULTY_COURSE : teaches
+    COURSE ||--o{ FACULTY_COURSE : taught_by
+    FACULTY ||--o{ FACULTY_EXPERTISE : has
+    EXPERTISE_AREA ||--o{ FACULTY_EXPERTISE : assigned_to
+    FACULTY ||--o{ FACULTY_INTEREST : has
+    PROFESSIONAL_INTEREST ||--o{ FACULTY_INTEREST : assigned_to
+    ADMIN {
+        int admin_id PK
+        varchar username UK
+        varchar password_hash
+        varchar full_name
+    }
+    UNIVERSITY {
+        int university_id PK
+        varchar name UK
+        varchar city
+        varchar country
+    }
+    DEPARTMENT {
+        int department_id PK
+        int university_id FK
+        varchar name "unique with university_id"
+    }
+    FACULTY {
+        int faculty_id PK
+        int department_id FK
+        varchar full_name
+        varchar academic_title
+        varchar email UK
+        varchar phone
+        varchar office_location
+    }
+    COURSE {
+        int course_id PK
+        int department_id FK
+        varchar course_code "unique with department_id"
+        varchar course_name
+    }
+    FACULTY_COURSE {
+        int faculty_id PK, FK
+        int course_id PK, FK
+    }
+    EXPERTISE_AREA {
+        int expertise_id PK
+        varchar name UK
+    }
+    FACULTY_EXPERTISE {
+        int faculty_id PK, FK
+        int expertise_id PK, FK
+    }
+    PROFESSIONAL_INTEREST {
+        int interest_id PK
+        varchar name UK
+    }
+    FACULTY_INTEREST {
+        int faculty_id PK, FK
+        int interest_id PK, FK
+    }

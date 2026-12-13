@@ -1,0 +1,13 @@
+sequenceDiagram
+    actor Admin
+    participant S as :OFSD System
+    Admin->>S: openAddFaculty()
+    S-->>Admin: form + list of universities
+    Admin->>S: selectUniversity(universityId)
+    S-->>Admin: departments of that university
+    Admin->>S: submitFaculty(department, details, courses, expertise, interests)
+    alt data valid
+        S-->>Admin: confirmation + new profile
+    else missing data / invalid or duplicate email
+        S-->>Admin: validation errors
+    end

@@ -1,0 +1,29 @@
+sequenceDiagram
+    actor Admin
+    participant V as faculty_form.html + JS (View)
+    participant C as FacultyAdminController
+    participant F as FacultyModel
+    participant D as DepartmentModel
+    participant L as CourseModel / ExpertiseModel / InterestModel
+    participant DB as SQLite
+    Admin->>V: choose university
+    V->>V: show only that university's departments (BR-03)
+    Admin->>V: fill details, tick/enter courses, expertise, interests, then submit
+    V->>C: POST /admin/faculty/new
+    C->>C: login_required + CSRF check
+    C->>F: create(form)
+    F->>D: get(department_id)
+    D->>DB: SELECT department
+    F->>F: validate required fields, email format
+    F->>DB: check email unique
+    alt validation fails
+        F-->>C: ValidationError(errors)
+        C-->>V: re-render form with messages
+    else valid
+        F->>DB: INSERT faculty
+        F->>L: link courses (own department only, BR-04)
+        L->>DB: INSERT faculty_course / get_or_create expertise & interests
+        F->>DB: COMMIT
+        F-->>C: new faculty_id
+        C-->>V: redirect to profile + success message
+    end

@@ -1,0 +1,33 @@
+flowchart TB
+    subgraph CLIENT["Client tier (browser)"]
+        B["HTML5 + Bootstrap 5 + small JS<br/>responsive: desktop / tablet / phone"]
+    end
+    subgraph SERVER["Application tier — Flask, MVC (layered)"]
+        direction TB
+        subgraph CTRL["Controller layer (Blueprints)"]
+            direction LR
+            C1[PublicController]:::c --- C2[AuthController]:::c --- C3[FacultyAdminController]:::c --- C4[UniversityAdminController]:::c --- C5[DepartmentAdminController]:::c
+        end
+        subgraph VIEW["View layer (Jinja2 templates)"]
+            direction LR
+            V1[base / macros]:::v --- V2[public: list, profile]:::v --- V3[admin: login, forms, lists]:::v
+        end
+        subgraph MODEL["Model layer (entities + repositories + rules)"]
+            direction LR
+            M1[Admin]:::m --- M2[University]:::m --- M3[Department]:::m --- M4[Faculty]:::m --- M5[Course]:::m --- M6[Expertise / Interest]:::m --- M7[SearchCriteria + FacultySearchBuilder]:::m
+        end
+        X["Cross-cutting: login_required (Decorator), CSRF, session timeout, app factory"]:::x
+    end
+    subgraph DATA["Data tier"]
+        DB[("SQLite database<br/>10 tables, FK enforced")]
+    end
+    B -- "HTTP request" --> CTRL
+    CTRL -- "render(data)" --> VIEW
+    CTRL -- "calls" --> MODEL
+    VIEW -- "HTML response" --> B
+    MODEL -- "parameterised SQL" --> DB
+    X -.-> CTRL
+    classDef c fill:#dbeafe,stroke:#1f4e79;
+    classDef v fill:#dcfce7,stroke:#15803d;
+    classDef m fill:#fef3c7,stroke:#b45309;
+    classDef x fill:#f3f4f6,stroke:#6b7280,stroke-dasharray:4 3;

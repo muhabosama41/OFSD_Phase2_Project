@@ -1,0 +1,24 @@
+digraph G {
+  rankdir=LR; compound=true; nodesep=0.25; ranksep=0.9; fontname="Helvetica";
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=12, margin="0.18,0.1"]; edge [fontname="Helvetica", fontsize=11, color="#444444"];
+  subgraph cluster_c { label="Client tier"; style="rounded,filled"; fillcolor="#f5f3ff"; color="#7c3aed";
+    B [label="Browser\nHTML5 + Bootstrap 5 + JS\n(desktop / tablet / phone)", fillcolor="#ede9fe"]; }
+  subgraph cluster_a { label="Application tier  -  Flask, MVC layered architecture"; style="rounded,filled"; fillcolor="#fafafa"; color="#6b7280";
+    X [label="Cross-cutting: app factory, login_required (Decorator),\nCSRF check, 15-min session", fillcolor="#f3f4f6", style="rounded,dashed,filled"];
+    subgraph cluster_ctl { label="CONTROLLER (Blueprints)"; style="rounded,filled"; fillcolor="#eff6ff"; color="#1f4e79";
+      c1 [label="PublicController", fillcolor="#dbeafe"]; c2 [label="AuthController", fillcolor="#dbeafe"]; c3 [label="FacultyAdminController", fillcolor="#dbeafe"]; c4 [label="UniversityAdminController", fillcolor="#dbeafe"]; c5 [label="DepartmentAdminController", fillcolor="#dbeafe"]; }
+    subgraph cluster_view { label="VIEW (Jinja2 templates)"; style="rounded,filled"; fillcolor="#f0fdf4"; color="#15803d";
+      v1 [label="base.html + macros", fillcolor="#dcfce7"]; v2 [label="public/list, profile", fillcolor="#dcfce7"]; v3 [label="admin/login, forms, lists", fillcolor="#dcfce7"]; }
+    subgraph cluster_mod { label="MODEL (entities + repositories + rules)"; style="rounded,filled"; fillcolor="#fffbeb"; color="#b45309";
+      m1 [label="AdminModel", fillcolor="#fef3c7"]; m2 [label="UniversityModel\nDepartmentModel", fillcolor="#fef3c7"]; m3 [label="FacultyModel", fillcolor="#fef3c7"]; m4 [label="CourseModel\nExpertise/InterestModel", fillcolor="#fef3c7"]; m5 [label="SearchCriteria +\nFacultySearchBuilder", fillcolor="#fef3c7"]; }
+  }
+  subgraph cluster_d { label="Data tier"; style="rounded,filled"; fillcolor="#f9fafb"; color="#6b7280";
+    DB [label="SQLite\n10 tables, FK enforced", shape=cylinder, style=filled, fillcolor="#e5e7eb"]; }
+  B -> c1 [label="HTTP request", lhead=cluster_ctl];
+  c3 -> v2 [style=invis];
+  c1 -> v1 [label="render(data)", ltail=cluster_ctl, lhead=cluster_view];
+  v1 -> B [label="HTML response", ltail=cluster_view, constraint=false, color="#15803d"];
+  c1 -> m1 [label="calls", ltail=cluster_ctl, lhead=cluster_mod];
+  m3 -> DB [label="parameterised SQL", ltail=cluster_mod];
+  X -> c1 [style=dashed, lhead=cluster_ctl, arrowhead=none];
+}

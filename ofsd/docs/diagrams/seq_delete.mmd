@@ -1,0 +1,22 @@
+sequenceDiagram
+    actor Admin
+    participant V as departments.html (View)
+    participant C as DepartmentAdminController
+    participant M as DepartmentModel
+    participant DB as SQLite
+    Admin->>V: press Delete
+    V->>Admin: browser confirmation dialog
+    Admin->>V: confirm
+    V->>C: POST /admin/departments/<id>/delete
+    C->>M: delete(id)
+    M->>DB: DELETE department
+    alt faculty members exist (RESTRICT)
+        DB-->>M: IntegrityError
+        M->>DB: ROLLBACK
+        M-->>C: ValidationError(reason)
+        C-->>V: redirect + error message (BR-05)
+    else no faculty
+        DB-->>M: ok (courses cascade-deleted)
+        M-->>C: done
+        C-->>V: redirect + "Department deleted"
+    end

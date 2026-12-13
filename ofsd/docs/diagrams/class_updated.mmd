@@ -1,0 +1,69 @@
+classDiagram
+    direction LR
+    class Admin {
+        +int admin_id
+        +string username
+        +string password_hash
+        +string full_name
+        +login()
+        +logout()
+    }
+    class Visitor {
+        <<role>>
+        +viewFacultyList()
+        +search(SearchCriteria)
+        +viewProfile()
+    }
+    class SearchCriteria {
+        <<value object>>
+        +string name
+        +int university_id
+        +int department_id
+        +string course
+        +string expertise
+        +string interest
+        +isEmpty() bool
+    }
+    class University {
+        +int university_id
+        +string name
+        +string city
+        +string country
+    }
+    class Department {
+        +int department_id
+        +string name
+    }
+    class Faculty {
+        +int faculty_id
+        +string full_name
+        +string academic_title
+        +string email
+        +string phone
+        +string office_location
+    }
+    class Course {
+        +int course_id
+        +string course_code
+        +string course_name
+    }
+    class ExpertiseArea {
+        +int expertise_id
+        +string name
+    }
+    class ProfessionalInterest {
+        +int interest_id
+        +string name
+    }
+    Admin ..> University : manages
+    Admin ..> Department : manages
+    Admin ..> Faculty : manages
+    Visitor ..> SearchCriteria : fills
+    Visitor ..> Faculty : views
+    SearchCriteria ..> Faculty : filters
+    University "1" *-- "0..*" Department
+    Department "1" *-- "0..*" Faculty
+    Department "1" *-- "0..*" Course
+    Faculty "0..*" -- "0..*" Course : teaches
+    Faculty "0..*" -- "0..*" ExpertiseArea : has
+    Faculty "0..*" -- "0..*" ProfessionalInterest : interested in

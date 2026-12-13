@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Universities{% endblock %}
+{% block content %}
+{% set src = form if form else None %}
+<h1 class="h3 mb-3">Manage universities</h1>
+<div class="row g-4">
+  <div class="col-12 col-lg-4">
+    <form method="post" class="card shadow-sm" novalidate
+          action="{{ url_for('university_admin.edit', university_id=edit.university_id) if edit else url_for('university_admin.index') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <div class="card-body">
+        <h2 class="h6">{{ 'Edit university' if edit else 'Add university' }}</h2>
+        <div class="mb-2"><label class="form-label" for="name">Name *</label>
+          <input class="form-control" id="name" name="name" value="{{ (src.get('name') if src else (edit.name if edit else '')) }}"></div>
+        <div class="mb-2"><label class="form-label" for="city">City</label>
+          <input class="form-control" id="city" name="city" value="{{ (src.get('city') if src else (edit.city or '' if edit else '')) }}"></div>
+        <div class="mb-3"><label class="form-label" for="country">Country *</label>
+          <input class="form-control" id="country" name="country" value="{{ (src.get('country') if src else (edit.country if edit else '')) }}"></div>
+        <button class="btn btn-primary">{{ 'Save' if edit else 'Add' }}</button>
+        {% if edit %}<a class="btn btn-outline-secondary" href="{{ url_for('university_admin.index') }}">Cancel</a>{% endif %}
+      </div>
+    </form>
+  </div>
+  <div class="col-12 col-lg-8">
+    <div class="table-responsive card shadow-sm">
+    <table class="table align-middle mb-0">
+      <thead class="table-light"><tr><th>Name</th><th>City</th><th>Country</th><th>Depts</th><th class="text-end">Actions</th></tr></thead>
+      <tbody>
+      {% for u in universities %}
+        <tr><td>{{ u.name }}</td><td>{{ u.city or '—' }}</td><td>{{ u.country }}</td><td>{{ u.dept_count }}</td>
+          <td class="text-end text-nowrap">
+            <a class="btn btn-sm btn-outline-primary" href="{{ url_for('university_admin.edit', university_id=u.university_id) }}">Edit</a>
+            <form class="d-inline" method="post" action="{{ url_for('university_admin.delete', university_id=u.university_id) }}" data-confirm="Delete {{ u.name }}?">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn btn-sm btn-outline-danger">Delete</button></form></td></tr>
+      {% else %}<tr><td colspan="5" class="text-muted text-center py-3">No universities yet.</td></tr>{% endfor %}
+      </tbody></table></div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='confirm.js') }}"></script>{% endblock %}

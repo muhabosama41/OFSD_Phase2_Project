@@ -1,0 +1,11 @@
+sequenceDiagram
+    actor Admin
+    participant S as :OFSD System
+    Admin->>S: login(username, password)
+    alt valid credentials
+        S-->>Admin: show Admin Dashboard
+    else empty fields / invalid credentials
+        S-->>Admin: error message
+    end
+    Admin->>S: logout()
+    S-->>Admin: login page

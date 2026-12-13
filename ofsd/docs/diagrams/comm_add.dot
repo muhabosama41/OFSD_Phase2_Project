@@ -1,0 +1,20 @@
+digraph G {
+  rankdir=LR; nodesep=0.9; ranksep=1.1;
+  node [shape=box, fontname="Helvetica", fontsize=12, style="rounded,filled", fillcolor="#eef6ff", color="#1f4e79"];
+  edge [fontname="Helvetica", fontsize=11, color="#444444"];
+  admin [label="Admin", shape=ellipse, fillcolor="#ffffff"];
+  v [label="faculty_form.html\n(View)", fillcolor="#dcfce7"];
+  c [label=":FacultyAdminController", fillcolor="#dbeafe"];
+  f [label=":FacultyModel", fillcolor="#fef3c7"];
+  d [label=":DepartmentModel", fillcolor="#fef3c7"];
+  l [label=":CourseModel /\n:ExpertiseModel /\n:InterestModel", fillcolor="#fef3c7"];
+  db [label="SQLite", shape=cylinder, fillcolor="#f3f4f6"];
+  admin -> v [label="1: fill form, submit"];
+  v -> c [label="2: POST /admin/faculty/new"];
+  c -> f [label="3: create(form)"];
+  f -> d [label="4: get(department_id)"];
+  f -> db [label="5: INSERT faculty"];
+  f -> l [label="6: link courses / expertise / interests"];
+  l -> db [label="7: INSERT links"];
+  c -> v [label="8: redirect + message"];
+}

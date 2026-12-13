@@ -1,0 +1,38 @@
+Issue Id,Issue Type,Summary,Description,Priority,Parent Id,Story Points,Labels
+OFSD-1,Epic,Authentication,"Admin login/logout, session timeout, CSRF. Use cases: UC-01",High,,,
+OFSD-101,Story,Admin login with username/password,Requirement: FR-01,High,OFSD-1,3,phase2
+OFSD-102,Story,Admin logout and 15-minute session expiry,Requirement: FR-02,High,OFSD-1,2,phase2
+OFSD-103,Story,Hash admin passwords and protect forms with CSRF token,"Requirement: NFR-03, NFR-05",High,OFSD-1,2,phase2
+OFSD-2,Epic,Faculty management,"Add / view / update / delete faculty. Use cases: UC-02, UC-03",High,,,
+OFSD-104,Story,"Add faculty with university, department and details",Requirement: FR-03,High,OFSD-2,5,phase2
+OFSD-105,Story,"Validate required fields, email format and uniqueness",Requirement: FR-04,High,OFSD-2,3,phase2
+OFSD-106,Story,"Select or create courses, expertise and interests",Requirement: FR-05,Medium,OFSD-2,5,phase2
+OFSD-107,Story,Paginated admin list and faculty details,Requirement: FR-06,High,OFSD-2,3,phase2
+OFSD-108,Story,Update faculty (department change clears courses),Requirement: FR-07,High,OFSD-2,5,phase2
+OFSD-109,Story,Delete faculty after confirmation,Requirement: FR-08,High,OFSD-2,2,phase2
+OFSD-3,Epic,Universities and departments,"Maintain universities and departments. Use cases: UC-04, UC-05",High,,,
+OFSD-110,Story,CRUD universities,Requirement: FR-09,High,OFSD-3,3,phase2
+OFSD-111,Story,CRUD departments of a university,Requirement: FR-10,High,OFSD-3,3,phase2
+OFSD-112,Story,Block deletion of non-empty university/department,Requirement: FR-11,High,OFSD-3,3,phase2
+OFSD-4,Epic,Public directory and search,"Visitor list, profile, search and filters. Use cases: UC-06, UC-07, UC-08",High,,,
+OFSD-113,Story,Public paginated faculty list without login,"Requirement: FR-12, FR-13",High,OFSD-4,3,phase2
+OFSD-114,Story,Faculty profile page,Requirement: FR-14,High,OFSD-4,3,phase2
+OFSD-115,Story,"Search by name, university, department","Requirement: FR-15, FR-16",High,OFSD-4,5,phase2
+OFSD-116,Story,"Search by course, expertise, interest and combine criteria","Requirement: FR-17, FR-18",High,OFSD-4,5,phase2
+OFSD-117,Story,No-match message and clear filters,Requirement: FR-19,Medium,OFSD-4,1,phase2
+OFSD-5,Epic,Design and architecture,Phase 2 design artefacts. Use cases: SRS Sections 9-11,High,,,
+OFSD-118,Story,System sequence diagrams and detailed sequence diagrams,Requirement: -,High,OFSD-5,5,phase2
+OFSD-119,Story,System architecture and design patterns,Requirement: -,High,OFSD-5,3,phase2
+OFSD-120,Story,"MVC implementation class diagram, object and communication diagrams",Requirement: -,High,OFSD-5,5,phase2
+OFSD-121,Story,Update class diagram and ERD,Requirement: -,Medium,OFSD-5,2,phase2
+OFSD-6,Epic,Front end,"HTML + Bootstrap responsive pages. Use cases: NFR-08, NFR-09",High,,,
+OFSD-122,Story,"Bootstrap layout, navigation and public pages",Requirement: NFR-09,High,OFSD-6,5,phase2
+OFSD-123,Story,Admin forms and tables,Requirement: NFR-08,High,OFSD-6,5,phase2
+OFSD-124,Story,Responsive check on desktop and phone,Requirement: NFR-09,Medium,OFSD-6,2,phase2
+OFSD-7,Epic,Testing,Test cases and execution. Use cases: SRS Section 14,High,,,
+OFSD-125,Story,Write test case table (template),Requirement: -,High,OFSD-7,3,phase2
+OFSD-126,Story,Automate test cases with pytest,Requirement: -,High,OFSD-7,5,phase2
+OFSD-127,Story,Execute manually and record video,Requirement: -,High,OFSD-7,3,phase2
+OFSD-8,Epic,Documentation and delivery,"Poster, README, GitHub. Use cases: Bonus",High,,,
+OFSD-128,Story,Project poster for print,Requirement: -,Medium,OFSD-8,3,phase2
+OFSD-129,Story,README and GitHub repository,Requirement: -,Medium,OFSD-8,2,phase2

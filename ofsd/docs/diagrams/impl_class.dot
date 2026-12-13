@@ -1,0 +1,26 @@
+digraph G {
+  rankdir=LR; nodesep=0.25; ranksep=1.2; fontname="Helvetica"; splines=true;
+  node [shape=record, fontname="Helvetica", fontsize=10, style=filled, margin="0.1,0.05"]; edge [fontsize=9, color="#555555", arrowsize=0.7];
+  subgraph cluster_v { label="VIEW (templates)"; style="rounded,filled"; fillcolor="#f0fdf4"; color="#15803d";
+    list [label="public/list.html", fillcolor="#dcfce7"]; prof [label="public/profile.html", fillcolor="#dcfce7"]; login [label="admin/login.html", fillcolor="#dcfce7"];
+    ffm [label="admin/faculty_form.html", fillcolor="#dcfce7"]; fl [label="admin/faculty_list.html", fillcolor="#dcfce7"]; un [label="admin/universities.html", fillcolor="#dcfce7"]; dp [label="admin/departments.html", fillcolor="#dcfce7"]; }
+  subgraph cluster_c { label="CONTROLLER (Blueprints)"; style="rounded,filled"; fillcolor="#eff6ff"; color="#1f4e79";
+    PC [label="{PublicController|+faculty_list()\l+profile(id)\l+api_departments()\l}", fillcolor="#dbeafe"];
+    AC [label="{AuthController|+login()\l+logout()\l}", fillcolor="#dbeafe"];
+    FC [label="{FacultyAdminController|+dashboard()\l+add()\l+view(id)\l+edit(id)\l+delete(id)\l}", fillcolor="#dbeafe"];
+    UC [label="{UniversityAdminController|+index()\l+edit(id)\l+delete(id)\l}", fillcolor="#dbeafe"];
+    DC [label="{DepartmentAdminController|+index()\l+edit(id)\l+delete(id)\l}", fillcolor="#dbeafe"]; }
+  subgraph cluster_m { label="MODEL"; style="rounded,filled"; fillcolor="#fffbeb"; color="#b45309";
+    AM [label="{AdminModel|+authenticate()\l+create()\l}", fillcolor="#fef3c7"];
+    UM [label="{UniversityModel|+all() +get()\l+create() +update()\l+delete()\l}", fillcolor="#fef3c7"];
+    DM [label="{DepartmentModel|+all() +by_university()\l+create() +update()\l+delete()\l}", fillcolor="#fef3c7"];
+    FM [label="{FacultyModel|+search(criteria,page)\l+get(id)\l+create(form)\l+update(id,form)\l+delete(id)\l}", fillcolor="#fef3c7"];
+    CM [label="{CourseModel|+by_department()\l+get_or_create()\l+ids_in_department()\l}", fillcolor="#fef3c7"];
+    EM [label="ExpertiseModel / InterestModel", fillcolor="#fef3c7"];
+    SC [label="{SearchCriteria|name, university_id,\ldepartment_id, course,\lexpertise, interest\l|+from_args()\l}", fillcolor="#fde68a"];
+    SB [label="{FacultySearchBuilder|+with_name() ... with_interest()\l+build()\l}", fillcolor="#fde68a"];
+    VE [label="ValidationError", fillcolor="#fecaca"]; }
+  PC -> list [style=dashed, label="renders"]; PC -> prof [style=dashed]; AC -> login [style=dashed]; FC -> ffm [style=dashed]; FC -> fl [style=dashed]; UC -> un [style=dashed]; DC -> dp [style=dashed];
+  PC -> FM; PC -> UM; PC -> DM; PC -> SC; AC -> AM; FC -> FM; FC -> CM; FC -> EM; UC -> UM; DC -> DM; DC -> UM;
+  FM -> SB [label="uses"]; FM -> SC; FM -> CM; FM -> EM; FM -> DM; FM -> VE [style=dashed, label="raises"]; UM -> VE [style=dashed]; DM -> VE [style=dashed];
+}
